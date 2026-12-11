@@ -1,26 +1,126 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #F5F2EB;
+  --bg-secondary: #EAE5DA;
+  --bg-tertiary: #DFD9CC;
+  --bg-dark: #1A1917;
+
+  --text-primary: #1C1B19;
+  --text-secondary: #5C5852;
+  --text-tertiary: #857F76;
+  --text-inverse: #F5F2EB;
+
+  --accent-terracotta: #B8522E;
+  --accent-terracotta-hover: #9D4222;
+  --accent-terracotta-muted: rgba(184, 82, 46, 0.12);
+
+  --border-subtle: #D8D2C5;
+  --border-strong: #B9B1A2;
+  --border-dark: rgba(245, 242, 235, 0.16);
+
+  --radius-none: 0px;
+  --radius-subtle: 2px;
+  --space-section: clamp(4.5rem, 9vw, 8.5rem);
+  --space-gutter: clamp(1.25rem, 4vw, 4rem);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: var(--bg-primary);
+  --color-limestone: var(--bg-secondary);
+  --color-travertine: var(--bg-tertiary);
+  --color-obsidian: var(--bg-dark);
+
+  --color-charcoal: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-stone: var(--text-tertiary);
+  --color-terracotta: var(--accent-terracotta);
+  --color-terracotta-dark: var(--accent-terracotta-hover);
+  --color-hairline: var(--border-subtle);
+
+  --font-display: var(--font-cormorant);
+  --font-sans: var(--font-plus-jakarta);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--accent-terracotta);
+  color: var(--text-inverse);
+}
+
+/* Editorial typography utilities */
+.font-editorial {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.font-technical {
+  font-family: var(--font-jetbrains-mono), monospace;
+}
+
+.eyebrow {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.editorial-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--space-gutter);
+}
+
+.hairline-rule {
+  border-color: var(--border-subtle);
+}
+
+/* Subtle architectural grid hairline overlay for technical sections */
+.architectural-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(28, 27, 25, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 27, 25, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Image reveal clip helper */
+.reveal-frame {
+  overflow: hidden;
+  position: relative;
+}
+
+/* Custom focus-visible ring for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent-terracotta);
+  outline-offset: 3px;
 }
